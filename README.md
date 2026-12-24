@@ -50,17 +50,33 @@ Then open `http://localhost:8000`.
 3. Choose `main` and `/ (root)`, then click **Save**.
 4. Your duel will be live at `https://charliestrange.github.io/ink-slash/`.
 
+## 📱 Android APK
+
+INK SLASH includes a zero-dependency native Android WebView wrapper (`minSdk 24` / Android 7.0+, `targetSdk 35` / Android 15) that serves all bundled assets over `https://appassets.androidplatform.net/` so ES modules, `localStorage`, Canvas particles, and Web Audio synthesis run 100% offline with zero Maven/Gradle downloads.
+
+```bash
+./android/build-apk.sh
+```
+
+Outputs a zipaligned, v1/v2/v3-signed APK at `android/build/ink-slash-v1.0.0.apk` (~90 KB) with custom square and round hanko wax-seal launcher icons.
+
 ## 📁 Project Structure
 
 ```text
 ink-slash/
 ├── index.html       # Semantic markup, SVG ink filters, board, intro & Dojo Market modal
 ├── styles.css       # Sumi-e visual system, 5 scroll themes & keyframe animations
-└── js/
-    ├── app.js       # Game loop, 2.8s intro orchestrator, SVG marks & shop controller
-    ├── catalog.js   # 26 starter & buyable cosmetics across 6 categories
-    ├── store.js     # localStorage persistence (Koban, unlocks, stats, settings)
-    ├── audio.js     # Pure Web Audio API synthesis + 3 taiko sound packs
-    ├── particles.js # Dual-canvas ambient atmosphere & impact VFX engine
-    └── ai.js        # Classic Minimax & queue-aware 3-Mark Vanish Alpha-Beta AI
+├── js/
+│   ├── app.js       # Game loop, 2.8s intro orchestrator, SVG marks & shop controller
+│   ├── catalog.js   # 26 starter & buyable cosmetics across 6 categories
+│   ├── store.js     # localStorage persistence (Koban, unlocks, stats, settings)
+│   ├── audio.js     # Pure Web Audio API synthesis + 3 taiko sound packs
+│   ├── particles.js # Dual-canvas ambient atmosphere & impact VFX engine
+│   └── ai.js        # Classic Minimax & queue-aware 3-Mark Vanish Alpha-Beta AI
+└── android/
+    ├── AndroidManifest.xml
+    ├── build-apk.sh          # Offline build script (aapt2, javac, d8, zipalign, apksigner)
+    ├── generate_icons.py     # Pure-Python hanko wax-seal mipmap icon generator
+    ├── res/                  # Theme, strings, and mipmap-mdpi..xxxhdpi launcher icons
+    └── src/com/inkslash/game/MainActivity.java
 ```
